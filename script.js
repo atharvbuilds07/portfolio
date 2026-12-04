@@ -79,7 +79,7 @@ function startExperience() {
   camera.position.set(0, 0, window.innerWidth < 700 ? 12.1 : 10.8);
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.45 : 1.8));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -87,7 +87,7 @@ function startExperience() {
   scene.add(planetGroup);
 
   // ---- Planet particles: start + target positions live on the GPU; the shader blends between them.
-  const count = isMobile ? Math.round(CONFIG.particleCount * 0.6) : CONFIG.particleCount;
+  const count = isMobile ? 1800 : CONFIG.particleCount;
   const starts = new Float32Array(count * 3);
   const targets = new Float32Array(count * 3);
   const data = new Float32Array(count * 4);   // size, brightness, delay, swirl
@@ -171,7 +171,8 @@ function startExperience() {
   planetGroup.add(planetPoints);
 
   // ---- Background stars, each twinkling slowly on its own phase
-  const starCount = 950, starPositions = new Float32Array(starCount * 3);
+  const starCount = isMobile ? 120 : 950;
+  const starPositions = new Float32Array(starCount * 3);
   const starPhase = new Float32Array(starCount), starSize = new Float32Array(starCount);
   for (let i = 0; i < starCount; i++) {
     starPositions[i * 3] = (Math.random() - 0.5) * 34;
@@ -252,6 +253,11 @@ function startExperience() {
   document.body.classList.add("intro-running");
 
   function animate(now) {
+    // Cap mobile rendering to about 30 FPS to reduce GPU and battery load.
+    if (isMobile && now - lastTime < 1000 / 30) {
+      animationFrame = requestAnimationFrame(animate);
+      return;
+    }
     animationFrame = requestAnimationFrame(animate);
     elapsed = (now - startTime) / 1000 + skipOffset;
     const delta = Math.min((now - lastTime) / 1000, 0.04);
@@ -303,10 +309,20 @@ function startExperience() {
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.45 : 1.8));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.0 : 1.5));
     renderer.setSize(window.innerWidth, window.innerHeight);
     material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
   }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    } else if (!animationFrame) {
+      lastTime = performance.now();
+      animationFrame = requestAnimationFrame(animate);
+    }
+  });
 
   window.addEventListener("pagehide", () => {
     cancelAnimationFrame(animationFrame);
@@ -448,7 +464,7 @@ function startNetwork() {
 
   window.addEventListener("resize", resize, { passive: true });
   resize();
-  if (reducedMotion) return;                               // static network, no movement or cursor reaction
+  if (reducedMotion || window.matchMedia("(max-width: 700px)").matches) return; // keep a static network on mobile
 
   window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; mouse.last = performance.now(); }, { passive: true });
   document.documentElement.addEventListener("mouseleave", () => { mouse.active = false; });
@@ -511,6 +527,8 @@ document.querySelectorAll('a[href^="tel:"]').forEach((a) => a.addEventListener("
 // Drag with the mouse or swipe with a finger to move between projects (also: sideways trackpad scroll, arrow keys,
 // or click a side card). Delete this function, its call below and the "v21" block in style.css for the stacked list.
 function startProjectSlider() {
+  // Mobile uses a simple vertical project list instead of the 3D cover-flow carousel.
+  if (window.matchMedia("(max-width: 700px)").matches) return;
   const root = document.querySelector("#proj-slider");
   if (!root) return;
   const stage = root.querySelector(".proj-viewport"), track = root.querySelector(".proj-track"), cards = [...track.children];
