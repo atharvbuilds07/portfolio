@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020308" />
+  <meta name="description" content="Atharva Amar Vadam — Computer Science Engineering student and aspiring software developer." />
+  <title>Atharva Amar Vadam | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Bitter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <noscript><style>.page-content,.floating-nav{opacity:1!important;visibility:visible!important}</style></noscript>
+  <script>
+    /* Fallback: if the module never starts (CDN blocked, old browser), show the page instead of a blank screen. */
+    setTimeout(function () {
+      var c = document.body.classList;
+      if (!c.contains('intro-running') && !c.contains('revealed')) c.add('revealed');
+    }, 4000);
+  </script>
+</head>
+<body>
+  <div class="space-noise" aria-hidden="true"></div>
+  <div class="astro-bg" aria-hidden="true">
+    <span class="neb n1"></span><span class="neb n2"></span><span class="neb n3"></span>
+    <span class="orbit o1"></span><span class="orbit o2"></span><span class="orbit o3"></span>
+    <span class="glass g1"></span><span class="glass g2"></span><span class="glass g3"></span>
+    <span class="shoot s1"></span><span class="shoot s2"></span>
+  </div>
+  <canvas id="network-canvas" aria-hidden="true"></canvas>
+  <div id="scene-wrap" aria-label="Animated blue-white particle planet">
+    <div class="planet-halo"></div>
+    <canvas id="planet-canvas"></canvas>
+    <div class="planet-vignette"></div>
+  </div>
+
+  <main id="page-content" class="page-content" aria-hidden="true">
+    <header class="hero" id="home">
+      <div class="eyebrow"><span class="sr-only">Computer Engineer, Software Developer, Aspiring Software Developer, C++ Expert, Python Basics</span><span class="typed" id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></div>
+      <h1>ATHARVA <span>AMAR VADAM</span></h1>
+      <p class="role">COMPUTER SCIENCE ENGINEERING STUDENT <i></i> ASPIRING SOFTWARE DEVELOPER</p>
+      <p class="summary">Motivated B.Tech Computer Science Engineering student with a strong foundation in Frontend Development, Object-Oriented Programming, and Database Management. Completed internships in Cloud Computing and Cyber Security with hands-on experience in AWS and Kali Linux. Skilled in web development, CRUD operations, and problem-solving. Eager to contribute as a Software Developer while continuously learning emerging technologies.</p>
+      <div class="hero-cta">
+        <a class="hero-btn primary" href="#projects">View My Work</a>
+        <a class="hero-btn ghost" href="#contact">Get In Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b data-count="1" data-suffix="+">1+</b><span>Year Internship Exp.</span></div>
+        <div class="stat"><b data-count="2">2</b><span>Companies</span></div>
+        <div class="stat"><b data-count="3" data-suffix="+">3+</b><span>Projects</span></div>
+        <div class="stat"><b data-count="5">5</b><span>Coding Languages</span></div>
+      </div>
+    <a class="resume-btn" href="assets/Atharva_Amar_Vadam_Resume.pdf" download="Atharva_Amar_Vadam_Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>Resume</a>
+    </header>
+
+    <section class="content-section sec-summary" id="summary">
+      <div class="profile reveal">
+        <div class="avatar"><img src="assets/profile.jpg" width="900" height="900" alt="Portrait of Atharva Amar Vadam" loading="lazy"></div>
+        <p class="open-status"><span class="open-dot" aria-hidden="true"></span>Open to Opportunities</p>
+        <div class="social-row">
+          <a class="social-tile fill" href="https://github.com/atharvbuilds07" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a class="social-tile fill" href="https://www.linkedin.com/in/atharvvadam/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a class="social-tile stroke" href="mailto:atharvvadam2126@gmail.com" aria-label="Email atharvvadam2126@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></a>
+          <a class="social-tile stroke" href="tel:+918767372126" data-display="+91 8767372126" aria-label="Call +91 8767372126"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
+        </div>
+      </div>
+      <div class="eyebrow-label reveal">Who I am</div>
+      <h2 class="reveal">Professional <span>Summary</span></h2>
+      <p class="section-copy intro reveal">I’m a B.Tech Computer Science Engineering student who builds responsive web interfaces and CRUD-based applications. My internships in Cloud Computing and Cyber Security gave me hands-on time with AWS and Kali Linux. I’m aiming to grow into a software developer while continuing to learn emerging technologies.</p>
+      <div class="sum-grid">
+        <article class="box sum-card reveal"><span class="c-ico stroke c-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><h3>Frontend Development</h3><p>Building clean, responsive interfaces with HTML, CSS, JavaScript &amp; Bootstrap.</p></article>
+        <article class="box sum-card reveal"><span class="c-ico stroke c-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg></span><h3>Cloud &amp; Security</h3><p>Hands-on internship experience with AWS Cloud, AWS Lex, Kali Linux, and network security.</p></article>
+        <article class="box sum-card reveal"><span class="c-ico stroke c-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>Database Management</h3><p>Designing schemas and performing CRUD operations with MySQL for full-stack projects.</p></article>
+      </div>
+    </section>
+
+    <section class="content-section sec-intern" id="internships">
+      <div class="eyebrow-label reveal">Where I’ve worked</div>
+      <h2 class="reveal">Internship <span>Experience</span></h2>
+      <ol class="timeline"><li class="tl-item reveal"><div class="box"><span class="date-pill">01 Jun 2024 – 31 May 2025</span><h4>BITS Techno</h4><p class="b-sub">Kolhapur</p><div class="chips"><span class="chip">Kali Linux</span><span class="chip">Network Security</span></div><ul><li>Successfully completed industrial training in Cyber Security and Ethical Hacking.</li><li>Gained hands-on experience in network security, vulnerability assessment, and ethical hacking tools using Kali Linux.</li></ul></div></li><li class="tl-item reveal"><div class="box"><span class="date-pill">13 May 2025 – 13 July 2025</span><h4>Acmegrade</h4><p class="b-sub">Bengaluru</p><div class="chips"><span class="chip">AWS Lex</span><span class="chip">AWS Cloud</span></div><ul><li>Successfully completed a Cloud Computing internship with practical exposure to AWS services and cloud technologies.</li><li>Developed practical knowledge of AWS Lex and cloud-based solutions by working on real-world cloud computing concepts.</li></ul></div></li></ol>
+    </section>
+
+    <section class="content-section sec-projects" id="projects">
+      <div class="eyebrow-label reveal">What I’ve built</div>
+      <h2 class="reveal">Academic <span>Projects</span></h2>
+      <div class="proj-slider" id="proj-slider"><div class="cf-meta" aria-hidden="true"><span id="cf-name">PROJECT 01</span><span id="cf-count">01 / 03</span></div>
+      <div class="proj-viewport"><div class="bar-list proj-track"><article class="box bar reveal"><span class="b-kicker">PROJECT 01</span><h4>Smart Hotel Ordering System</h4><p class="b-sub">Role: Frontend Developer</p><ul><li>Developed a digital hotel ordering system allowing customers to browse menus, place orders, and make payments through QR code/tablet interfaces.</li><li>Designed the responsive frontend and integrated it with PHP and MySQL for order and customer data management.</li></ul><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">MySQL</span></div><div class="proj-links"><a class="proj-btn git" href="https://github.com/atharvbuilds07/Smart-Hotel-Ordering-System" target="_blank" rel="noopener noreferrer" aria-label="Smart Hotel Ordering System on GitHub (opens in a new tab)">GitHub</a><a class="proj-btn demo" href="https://smart-hotel-ordering-system.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Smart Hotel Ordering System live demo (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live Demo</a></div></article><article class="box bar reveal"><span class="b-kicker">PROJECT 02</span><h4>Car Order Chatbot</h4><p class="b-sub">Role: Cloud &amp; AI Developer</p><ul><li>Developed an AI-powered conversational chatbot using AWS Lex to assist customers in selecting and ordering vehicles.</li><li>Worked with AWS cloud services to build an interactive and automated customer-support solution.</li></ul><div class="chips"><span class="chip">AWS Lex</span><span class="chip">AWS Cloud</span></div><div class="proj-links"><a class="proj-btn git" href="https://github.com/atharvbuilds07/Car-Order-Chatbot-AWS-Lex" target="_blank" rel="noopener noreferrer" aria-label="Car Order Chatbot on GitHub (opens in a new tab)">GitHub</a><a class="proj-btn demo" href="https://car-order-chatbot-awslex.onrender.com/#features" target="_blank" rel="noopener noreferrer" aria-label="Car Order Chatbot live demo (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live Demo</a></div></article><article class="box bar reveal"><span class="b-kicker">PROJECT 03</span><h4>Virtual Mouse Using OpenCV</h4><p class="b-sub">Role: Python &amp; Computer Vision Developer</p><ul><li>Developed a gesture-based virtual mouse using Python and OpenCV to control mouse actions through hand movements.</li><li>Implemented real-time hand detection and gesture recognition for cursor movement and clicking.</li><li>Gained practical experience in Python programming, computer vision, and image processing.</li></ul><div class="chips"><span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">Computer Vision</span></div></article></div></div>
+      <p class="cf-hint">Drag or swipe to explore</p>
+      <div class="cf-dots" aria-hidden="true"><span class="cf-dot"></span><span class="cf-dot"></span><span class="cf-dot"></span></div>
+      <span class="sr-only" id="proj-live" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="content-section sec-skills" id="skills">
+      <div class="eyebrow-label reveal">What I bring</div>
+      <h2 class="reveal">Technical <span>Skills</span></h2>
+      <div class="skill-grid"><article class="box skill-card reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><h3>Programming Languages</h3><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span></div></article><article class="box skill-card reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><h3>Web Technologies</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">PHP</span></div></article><article class="box skill-card reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><h3>Database</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">CRUD Operations</span></div></article><article class="box skill-card reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg><h3>Cloud &amp; AI</h3><div class="chips"><span class="chip">AWS</span><span class="chip">AWS Lex</span></div></article><article class="box skill-card reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></svg><h3>Security</h3><div class="chips"><span class="chip">Kali Linux</span><span class="chip">Network Security</span></div></article><article class="box skill-card reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8v8H8zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2"/></svg><h3>Core Concepts</h3><div class="chips"><span class="chip">OOP</span><span class="chip">Computer Networks</span><span class="chip">Operating Systems</span></div></article></div>
+    </section>
+
+    <section class="content-section sec-edu" id="education">
+      <div class="eyebrow-label reveal">Where I’ve studied</div>
+      <h2 class="reveal"><span>Education</span></h2>
+      <div class="edu-sq-grid"><article class="box edu-sq reveal"><span class="b-kicker">2025 – Present</span><h4>B.Tech in Computer Engineering / Computer Science &amp; Engineering</h4><p class="b-sub">Dr. D. Y. Patil University / ATU, Talsande, Kolhapur</p><div class="chips"><span class="chip hl">CGPA: 7.8/10</span><span class="chip">Currently pursuing – 3rd Year</span></div></article><article class="box edu-sq reveal"><span class="b-kicker">2022 – 2025</span><h4>Diploma in Computer Engineering</h4><p class="b-sub">Dr. D. Y. Patil Polytechnic, Kasba Bawada, Kolhapur</p><div class="chips"><span class="chip hl">Grade: 82.24%</span></div></article><article class="box edu-sq reveal"><span class="b-kicker">2021 – 2022</span><h4>Secondary School (CBSE – Class X)</h4><p class="b-sub">Sanjeevan Public School, Panhala, Kolhapur, Maharashtra</p><div class="chips"><span class="chip hl">Grade: 76.33%</span></div></article></div>
+    </section>
+
+    <section class="content-section sec-cert" id="certificates">
+      <div class="eyebrow-label reveal">What I’ve earned</div>
+      <h2 class="reveal">Certificates <span>&amp; Publications</span></h2>
+      <h3 class="cert-head reveal"><span class="cert-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a6 6 0 100-12 6 6 0 000 12zM8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg></span>Internship Certificates</h3>
+      <div class="cert-grid">
+        <article class="box cert-card reveal"><img class="cert-thumb" src="assets/certificates/bits-techno.jpg" alt="BITS Techno certificate of achievement for Cyber Security Industrial Training" loading="lazy"><div class="cert-body"><div class="cert-row"><h4>Cyber Security &amp; Ethical Hacking</h4><span class="date-pill">2024–25</span></div><p class="cert-org">BITS Techno, Kolhapur</p><p class="b-sub">Certificate of Achievement for successfully completing Cyber Security Industrial Training. ISO 21001:2018 certified.</p><p class="cert-id">Certificate ID: BTCSITR24071313</p><a class="cert-link" href="assets/certificates/bits-techno.jpg" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>View Certificate</a></div></article>
+        <article class="box cert-card reveal"><img class="cert-thumb" src="assets/certificates/acmegrade.jpg" alt="Acmegrade internship certification in Cloud Computing" loading="lazy"><div class="cert-body"><div class="cert-row"><h4>Cloud Computing Internship</h4><span class="date-pill">May–Jul 2025</span></div><p class="cert-org">Acmegrade, Bengaluru</p><p class="b-sub">Internship Certification for successfully completing a Cloud Computing internship from 13 May 2025 to 13 Jul 2025.</p><p class="cert-id">Certificate No: AGI25050200</p><a class="cert-link" href="assets/certificates/acmegrade.jpg" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>View Certificate</a></div></article>
+      </div>
+      <h3 class="cert-head reveal"><span class="cert-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6"/></svg></span>Professional Certifications</h3>
+      <div class="cert-grid">
+        <article class="box pro-card reveal"><div class="pro-top"><span class="c-ico stroke c-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="date-pill">Dec 2025</span></div><h4>Software Foundation Course — C++</h4><p class="b-sub">IBM Developer Skills Network, issued by Etrain Education. Course code CESWF4BIN, provided by IBMCE.</p><img class="cert-full" src="assets/certificates/ibm-cpp.jpg" alt="Software Foundation Course — C++ certificate" loading="lazy"><a class="cert-link" href="assets/certificates/ibm-cpp.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>View Certificate</a></article>
+        <article class="box pro-card reveal"><div class="pro-top"><span class="c-ico stroke c-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a4 4 0 01-4 4H9a4 4 0 01-4-4zM16 9h1.5a2.5 2.5 0 010 5H16M8 3v2M12 3v2"/></svg></span><span class="date-pill">Jul 2026</span></div><h4>IT Specialist — Java</h4><p class="b-sub">Certiport / CertNexus / Pearson VUE certification for successfully completing the Java certification requirements.</p><p class="cert-id">Verification ID: hy3u-4wbh</p><img class="cert-full" src="assets/certificates/java-it-specialist.jpg" alt="IT Specialist — Java certificate" loading="lazy"><a class="cert-link" href="assets/certificates/java-it-specialist.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>View Certificate</a></article>
+      </div>
+      <h3 class="cert-head reveal"><span class="cert-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg></span>Research Publications</h3>
+      <div class="cert-grid">
+        <article class="box pub-card reveal"><div class="pro-top"><span class="c-ico stroke c-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="date-pill">Feb 2025</span></div><h4>Digital Dining Application for Hotels</h4><p class="cert-org">International Research Journal of Modernization in Engineering Technology and Science (IRJMETS)</p><p class="b-sub">Published in Volume 07, Issue 02, February 2025. Peer-reviewed, open access, fully refereed international journal.</p><div class="chips"><span class="chip">e-ISSN 2582-5208</span><span class="chip">Impact Factor 8.187</span></div><p class="cert-id">Paper ID: IRJMETS70200031495</p><img class="cert-full" src="assets/certificates/irjmets-digital-dining.jpg" alt="IRJMETS certificate of publication for Digital Dining Application for Hotels" loading="lazy"><a class="cert-link" href="assets/certificates/irjmets-digital-dining.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>View Certificate</a></article>
+        <article class="box pub-card reveal"><div class="pro-top"><span class="c-ico stroke c-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></span><span class="date-pill">Jan–Feb 2025</span></div><h4>Virtual Mouse Using OpenCV</h4><p class="cert-org">International Journal of Scientific Research and Engineering Development (IJSRED)</p><p class="b-sub">Published in Volume 8, Issue 1, January–February 2025. International peer-reviewed open access journal.</p><div class="chips"><span class="chip">ISSN 2581-7175</span><span class="chip">Impact Factor 5.735</span></div><img class="cert-full" src="assets/certificates/virtual-mouse-ijsred.jpg" alt="IJSRED certificate of publication for Virtual Mouse Using OpenCV" loading="lazy"><a class="cert-link" href="assets/certificates/virtual-mouse-ijsred.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>View Certificate</a></article>
+      </div>
+    </section>
+
+    <section class="content-section sec-contact" id="contact">
+      <div class="eyebrow-label reveal">Let’s connect</div>
+      <h2 class="reveal">Get in <span>touch.</span></h2>
+      <div class="contact-grid"><a class="box contact-item reveal" href="mailto:atharvvadam2126@gmail.com" aria-label="Send an email to atharvvadam2126@gmail.com"><span class="c-ico stroke c-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></span><span class="c-text"><span class="b-kicker">EMAIL</span><span class="c-val">atharvvadam2126@gmail.com</span></span></a><a class="box contact-item reveal" href="tel:+918767372126" aria-label="Call +91 8767372126"><span class="c-ico stroke c-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span class="c-text"><span class="b-kicker">PHONE</span><span class="c-val">+91 8767372126</span></span></a><a class="box contact-item reveal" href="https://www.linkedin.com/in/atharvvadam/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile"><span class="c-ico fill c-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span class="c-text"><span class="b-kicker">LINKEDIN</span><span class="c-val">linkedin.com/in/atharvvadam</span></span></a><a class="box contact-item reveal" href="https://github.com/atharvbuilds07" target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile"><span class="c-ico fill c-gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="c-text"><span class="b-kicker">GITHUB</span><span class="c-val">github.com/atharvbuilds07</span></span></a><a class="box contact-item wide reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Kolhapur%2C+Maharashtra%2C+India%2C+416205" target="_blank" rel="noopener noreferrer" aria-label="Open Kolhapur, Maharashtra in Google Maps"><span class="c-ico stroke c-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg></span><span class="c-text"><span class="b-kicker">LOCATION</span><span class="c-val">Kolhapur, Maharashtra, India, 416205</span></span></a></div>
+    </section>
+
+    <footer><span>© 2026 ATHARVA AMAR VADAM</span><span>DESIGNED WITH CURIOSITY</span><span class="rights">ALL RIGHTS RESERVED</span></footer>
+  </main>
+
+  <nav class="floating-nav" id="floating-nav" aria-label="Main navigation">
+    <a class="nav-item" href="#summary"><span class="nav-dot"></span>Summary</a>
+    <a class="nav-item" href="#internships"><span class="nav-dot"></span>Internships</a>
+    <a class="nav-item" href="#projects"><span class="nav-dot"></span>Projects</a>
+    <a class="nav-item" href="#skills"><span class="nav-dot"></span>Skills</a>
+    <a class="nav-item" href="#education"><span class="nav-dot"></span>Education</a>
+    <a class="nav-item" href="#certificates"><span class="nav-dot"></span>Certificates</a>
+    <a class="nav-item" href="#contact"><span class="nav-dot"></span>Contact</a>
+  </nav>
+  <button class="to-top" id="nav-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail-card"><button class="detail-close" id="detail-close" type="button" aria-label="Close details">&times;</button><div id="detail-body"></div></div>
+  </dialog>
+
+  <div class="intro-status" id="intro-status"><span class="status-dot"></span><span id="status-text">INITIALIZING PARTICLE FIELD</span></div>
+  <button class="skip-intro" id="skip-intro" type="button">SKIP INTRO ↗</button>
+  <noscript>This portfolio's particle introduction requires JavaScript. Please enable JavaScript to view the animated experience.</noscript>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
