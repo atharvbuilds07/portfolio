@@ -5,6 +5,7 @@ import * as THREE from "three";
 ========================= */
 const CONFIG = {
   particleCount: 14500,
+  liteParticleCount: 4500,     // phones / weaker devices (the page also adapts down automatically if the frame rate is low)
   particleSize: 1.55,
   formationDuration: 4.4,     // seconds: attraction + spherical assembly
   introDuration: 0.75,        // seconds of near-dark intro
@@ -54,6 +55,7 @@ const statusEl = document.querySelector("#status-text");
 const skipButton = document.querySelector("#skip-intro");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = window.matchMedia("(max-width: 700px)").matches;
+const LITE = document.documentElement.classList.contains("lite");   // set early in <head>: phones, tablets, low-memory devices (add ?lite or ?full to the address to force it)
 
 let introFinished = false;
 let lastStatus = "";
@@ -78,8 +80,9 @@ function startExperience() {
   const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0, window.innerWidth < 700 ? 12.1 : 10.8);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5));
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: LITE ? "default" : "high-performance" });
+  let pr = LITE ? 1 : Math.min(window.devicePixelRatio || 1, 1.8);
+  renderer.setPixelRatio(pr);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -87,7 +90,9 @@ function startExperience() {
   scene.add(planetGroup);
 
   // ---- Planet particles: start + target positions live on the GPU; the shader blends between them.
-  const count = isMobile ? 1800 : CONFIG.particleCount;
+  const count = LITE ? CONFIG.liteParticleCount : CONFIG.particleCount;
+  const order = Uint32Array.from({ length: count }, (_, k) => k);        // shuffled sphere positions: drawing fewer particles keeps the sphere even
+  for (let k = count - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); const t = order[k]; order[k] = order[j]; order[j] = t; }
   const starts = new Float32Array(count * 3);
   const targets = new Float32Array(count * 3);
   const data = new Float32Array(count * 4);   // size, brightness, delay, swirl
@@ -95,8 +100,9 @@ function startExperience() {
   const golden = Math.PI * (3 - Math.sqrt(5));
 
   for (let i = 0; i < count; i++) {
-    const y = 1 - (i / (count - 1)) * 2;
-    const ring = Math.sqrt(1 - y * y), th = golden * i;
+    const fi = order[i];
+    const y = 1 - (fi / (count - 1)) * 2;
+    const ring = Math.sqrt(1 - y * y), th = golden * fi;
     const x = Math.cos(th) * ring, z = Math.sin(th) * ring;
     const rad = CONFIG.planetRadius * (0.975 + Math.random() * 0.05);
     targets.set([x * rad, y * rad, z * rad], i * 3);
@@ -125,7 +131,7 @@ function startExperience() {
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: {
       uForm: { value: 0 }, uAppear: { value: 0 }, uTime: { value: 0 },
-      uPixelRatio: { value: renderer.getPixelRatio() }, uSize: { value: CONFIG.particleSize },
+      uPixelRatio: { value: renderer.getPixelRatio() }, uSize: { value: CONFIG.particleSize * (LITE ? 1.45 : 1) },
       uColor: { value: CONFIG.particleColor }, uHighlight: { value: CONFIG.highlightColor }
     },
     vertexShader: `
@@ -162,7 +168,7 @@ function startExperience() {
         float d = length(gl_PointCoord - vec2(0.5));
         if (d > 0.5) discard;
         float core = smoothstep(0.5, 0.04, d);
-        float halo = exp(-d * 9.0) * 0.2;
+        float halo = ${LITE ? "0.0" : "exp(-d * 9.0) * 0.2"};
         gl_FragColor = vec4(vColor, (core + halo) * vAlpha);
       }`
   });
@@ -171,8 +177,7 @@ function startExperience() {
   planetGroup.add(planetPoints);
 
   // ---- Background stars, each twinkling slowly on its own phase
-  const starCount = isMobile ? 120 : 950;
-  const starPositions = new Float32Array(starCount * 3);
+  const starCount = 950, starPositions = new Float32Array(starCount * 3);
   const starPhase = new Float32Array(starCount), starSize = new Float32Array(starCount);
   for (let i = 0; i < starCount; i++) {
     starPositions[i * 3] = (Math.random() - 0.5) * 34;
@@ -252,13 +257,28 @@ function startExperience() {
   let lastTime = startTime, spin = 0, animationFrame = 0;
   document.body.classList.add("intro-running");
 
+  let drawN = count, lastRender = 0, skipTick = 0, fpsFrames = 0, fpsT = performance.now(), lowCount = 0;
+  const minDraw = Math.round(count * 0.45);
+  function adaptQuality(now) {                               // if the device cannot keep up, quietly draw fewer particles / fewer pixels
+    fpsFrames++;
+    if (now - fpsT < 1000) return;
+    const fps = (fpsFrames * 1000) / (now - fpsT); fpsFrames = 0; fpsT = now;
+    if (fps < (LITE ? 22 : 30) && now - startTime > 3000) {
+      if (++lowCount >= 2) {
+        lowCount = 0;
+        if (drawN > minDraw) { drawN = Math.max(minDraw, Math.round(drawN * 0.8)); geometry.setDrawRange(0, drawN); }
+        else if (pr > 0.75) { pr = Math.max(0.75, pr - 0.15); renderer.setPixelRatio(pr); renderer.setSize(window.innerWidth, window.innerHeight); material.uniforms.uPixelRatio.value = pr; }
+      }
+    } else lowCount = 0;
+  }
   function animate(now) {
-    // Cap mobile rendering to about 30 FPS to reduce GPU and battery load.
-    if (isMobile && now - lastTime < 1000 / 30) {
-      animationFrame = requestAnimationFrame(animate);
-      return;
-    }
     animationFrame = requestAnimationFrame(animate);
+    if (LITE) {
+      if (now - lastRender < 30) return;                      // ~30 frames per second is plenty on phones
+      if (window.scrollY > window.innerHeight * 1.3 && (++skipTick % 4)) return;   // far below the hero the planet is a faint backdrop: refresh it rarely
+    }
+    lastRender = now;
+    adaptQuality(now);
     elapsed = (now - startTime) / 1000 + skipOffset;
     const delta = Math.min((now - lastTime) / 1000, 0.04);
     lastTime = now;
@@ -309,20 +329,10 @@ function startExperience() {
   window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.0 : 1.5));
+    renderer.setPixelRatio(pr);
     renderer.setSize(window.innerWidth, window.innerHeight);
     material.uniforms.uPixelRatio.value = renderer.getPixelRatio();
   }, { passive: true });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
-    } else if (!animationFrame) {
-      lastTime = performance.now();
-      animationFrame = requestAnimationFrame(animate);
-    }
-  });
 
   window.addEventListener("pagehide", () => {
     cancelAnimationFrame(animationFrame);
@@ -367,7 +377,11 @@ syncTop();
 
 // Planet recedes as you scroll into the content sections.
 const sceneWrap = document.querySelector("#scene-wrap");
-window.addEventListener("scroll", () => { sceneWrap.style.opacity = Math.max(0.16, 1 - window.scrollY / window.innerHeight * 0.9); }, { passive: true });
+let fadeTick = false;
+window.addEventListener("scroll", () => {
+  if (fadeTick) return; fadeTick = true;
+  requestAnimationFrame(() => { fadeTick = false; sceneWrap.style.opacity = Math.max(0.16, 1 - window.scrollY / window.innerHeight * 0.9); });
+}, { passive: true });
 
 // Scroll reveals (fade + upward movement).
 const revealObserver = new IntersectionObserver((entries) => {
@@ -436,9 +450,9 @@ function startNetwork() {
       for (const n of nodes) {
         const d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
         if (d < reach) {
-          const al = (1 - d / reach) * 0.7, g = ctx.createLinearGradient(mouse.x, mouse.y, n.x, n.y);
-          g.addColorStop(0, `rgba(${RED},${al})`); g.addColorStop(1, `rgba(${BLUE},${al * 0.6})`);
-          ctx.strokeStyle = g;
+          const al = (1 - d / reach) * 0.7;
+          if (LITE) ctx.strokeStyle = `rgba(${RED},${al})`;
+          else { const g = ctx.createLinearGradient(mouse.x, mouse.y, n.x, n.y); g.addColorStop(0, `rgba(${RED},${al})`); g.addColorStop(1, `rgba(${BLUE},${al * 0.6})`); ctx.strokeStyle = g; }
           ctx.beginPath(); ctx.moveTo(mouse.x, mouse.y); ctx.lineTo(n.x, n.y); ctx.stroke();
         }
       }
@@ -448,13 +462,13 @@ function startNetwork() {
   }
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = LITE ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     w = window.innerWidth; h = window.innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const small = w < 700;
     link = small ? 110 : 140; reach = small ? 130 : 180;
-    const count = small ? 22 : Math.min(48, Math.round(w * h / 30000));   // small quantity on purpose
+    const count = LITE ? 14 : small ? 22 : Math.min(48, Math.round(w * h / 30000));   // small quantity on purpose
     nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
       r: 1.2 + Math.random() * 1.2, c: Math.random() < 0.3 ? RED : BLUE
@@ -464,12 +478,13 @@ function startNetwork() {
 
   window.addEventListener("resize", resize, { passive: true });
   resize();
-  if (reducedMotion || window.matchMedia("(max-width: 700px)").matches) return; // keep a static network on mobile
+  if (reducedMotion) return;                               // static network, no movement or cursor reaction
 
   window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; mouse.last = performance.now(); }, { passive: true });
   document.documentElement.addEventListener("mouseleave", () => { mouse.active = false; });
   let last = performance.now();
   (function frame(now) {
+    if (LITE && now - last < 32) { requestAnimationFrame(frame); return; }       // ~30 fps on phones
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (mouse.active && now - mouse.last > 3500) mouse.active = false;   // touch: fade out after a pause
     for (const n of nodes) {
@@ -527,8 +542,6 @@ document.querySelectorAll('a[href^="tel:"]').forEach((a) => a.addEventListener("
 // Drag with the mouse or swipe with a finger to move between projects (also: sideways trackpad scroll, arrow keys,
 // or click a side card). Delete this function, its call below and the "v21" block in style.css for the stacked list.
 function startProjectSlider() {
-  // Mobile uses a simple vertical project list instead of the 3D cover-flow carousel.
-  if (window.matchMedia("(max-width: 700px)").matches) return;
   const root = document.querySelector("#proj-slider");
   if (!root) return;
   const stage = root.querySelector(".proj-viewport"), track = root.querySelector(".proj-track"), cards = [...track.children];
