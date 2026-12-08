@@ -597,38 +597,21 @@ body { letter-spacing: .012em; }
 .nav-item:not(.active):hover { color: #e9f4ff; background: rgba(47,140,255,.16); box-shadow: inset 0 0 0 1px rgba(90,165,255,.9), inset 0 0 12px rgba(47,140,255,.35), 0 0 8px rgba(47,140,255,.55); }
 .nav-item:not(.active):hover .nav-dot { background: #4aa8ff; box-shadow: 0 0 10px #2f8cff; }
 
-
-/* ===== Mobile performance and layout optimization ===== */
-@media (max-width: 700px) {
-  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
-  .content-section { width: 100%; max-width: 100%; padding-left: 18px; padding-right: 18px; }
-  .hero { min-height: 92svh; padding: 0 18px 76px; }
-  .hero h1 { font-size: clamp(27px, 8vw, 42px); letter-spacing: .07em; overflow-wrap: anywhere; }
-  .hero .summary, .section-copy { max-width: 100%; font-size: 14px; }
-  .floating-nav { max-width: calc(100vw - 16px); width: max-content; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-  .nav-item { flex: 0 0 auto; white-space: nowrap; }
-  .proj-slider { margin-top: 28px; }
-  /* On phones, show project cards as a normal vertical list, not a 3D carousel. */
-  .proj-slider .cf-meta, .proj-slider .cf-hint, .proj-slider .cf-dots { display: none !important; }
-  .proj-slider .proj-viewport { height: auto !important; overflow: visible; perspective: none; touch-action: auto; }
-  .proj-slider .proj-track { display: grid !important; position: static !important; height: auto !important; gap: 16px; perspective: none !important; }
-  .proj-slider .proj-track > .bar { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 0; transform: none !important; opacity: 1 !important; z-index: auto !important; padding: 22px 18px; margin: 0; }
-  .box, .contact-item, .social-tile, .open-status { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-  .cert-thumb, .cert-full, .avatar img { max-width: 100%; height: auto; }
-  .contact-grid { grid-template-columns: 1fr; }
-  .contact-item, .proj-btn, .cert-link { min-height: 46px; }
-  .to-top { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
-  footer { padding-bottom: calc(125px + env(safe-area-inset-bottom, 0px)); }
-}
-
-@media (max-width: 390px) {
-  .content-section { padding-left: 14px; padding-right: 14px; }
-  .hero { padding-left: 14px; padding-right: 14px; }
-  .hero h1 { font-size: clamp(25px, 7.8vw, 34px); }
-  .proj-slider .proj-track > .bar { padding: 19px 15px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
+/* ===== v25: LITE mode (phones / tablets / weaker devices): same design, far less GPU work ===== */
+html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lite .space-noise, html.lite body::after { display: none; }
+html.lite .neb, html.lite body::before { display: none; }
+html.lite .astro-bg { background: radial-gradient(60vmax 60vmax at 0% 0%, rgba(70,120,255,.30), transparent 70%), radial-gradient(55vmax 55vmax at 100% 40%, rgba(255,59,92,.20), transparent 70%), radial-gradient(50vmax 50vmax at 30% 100%, rgba(130,90,255,.24), transparent 70%); }
+html.lite .astro-bg .orbit, html.lite .astro-bg .glass, html.lite .astro-bg .shoot { display: none; }
+html.lite .planet-halo::before { display: none; }
+html.lite .box::before { display: none; }
+html.lite .date-pill, html.lite .date-pill::after, html.lite .content-section h2 span, html.lite .open-dot, html.lite .avatar, html.lite .eyebrow-label::after { animation: none; }
+html.lite .avatar { box-shadow: 0 0 28px rgba(47,140,255,.5), 0 0 56px rgba(255,59,92,.22); }
+html.lite .content-section h2.reveal { letter-spacing: -.012em; transition: opacity .8s ease, translate .8s ease; }
+html.lite .hero h1, html.lite .stat b { filter: none; }
+html.lite .floating-nav { background: rgba(8,12,22,.94); }
+html.lite .to-top { background: rgba(10,24,52,.92); }
+html.lite .toast { background: rgba(8,14,28,.96); }
+html.lite .hero-btn.ghost, html.lite .open-status, html.lite .social-tile { background: rgba(12,18,32,.88); }
+html.lite .box { background: linear-gradient(145deg, rgba(36,58,88,.9), rgba(9,14,26,.92)); }
+html.lite .box.reveal, html.lite .reveal { transition-duration: .6s; }
